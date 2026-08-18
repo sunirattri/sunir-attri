@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Melody - Music Player</title>
+
+    <link rel="stylesheet" href="mplayer.css">
+    <link
+
+
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-music"></i>
+            <span>Melody</span>
+        </div>
+
+        <nav>
+            <button class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-item">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </button>
+
+            <button class="nav-item">
+                <i class="fa-solid fa-book"></i>
+                <span>Your Library</span>
+            </button>
+        </nav>
+
+        <div class="playlist-section">
+
+            <h3>Your Library</h3>
+
+            <div class="library-item">
+                <div class="library-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <span>Liked Songs</span>
+            </div>
+
+            <div class="library-item">
+                <div class="library-icon playlist-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <span>Create Playlist</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="mobile-logo">
+                <i class="fa-solid fa-music"></i>
+                Melody
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="What do you want to play?"
+                >
+
+                <button id="searchButton">
+                    Search
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- HOME -->
+        <section class="home-section" id="homeSection">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <p>YOUR MUSIC</p>
+
+                    <h1>Find your<br>favorite music.</h1>
+
+                    <p class="hero-description">
+                        Search for songs, artists and albums
+                        and listen to available previews.
+                    </p>
+
+                    <button class="hero-button" id="startSearching">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Start Searching
+                    </button>
+
+                </div>
+
+                <div class="hero-icon">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+
+            </div>
+
+
+            <div class="section-title">
+                <h2>Popular Searches</h2>
+            </div>
+
+            <div class="quick-search">
+
+                <button data-search="Arijit Singh">
+                    Arijit Singh
+                </button>
+
+                <button data-search="Taylor Swift">
+                    Taylor Swift
+                </button>
+
+                <button data-search="The Weeknd">
+                    The Weeknd
+                </button>
+
+                <button data-search="Imagine Dragons">
+                    Imagine Dragons
+                </button>
+
+                <button data-search="Ed Sheeran">
+                    Ed Sheeran
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH RESULTS -->
+        <section class="results-section hidden" id="resultsSection">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Search Results</h2>
+                    <p id="resultText"></p>
+                </div>
+
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching for music...</p>
+            </div>
+
+            <div id="resultsContainer" class="results-container"></div>
+
+            <div id="noResults" class="no-results hidden">
+                <i class="fa-solid fa-music"></i>
+                <h2>No songs found</h2>
+                <p>Try searching for another song or artist.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MUSIC PLAYER -->
+    <footer class="player">
+
+        <div class="now-playing">
+
+            <img
+                id="playerImage"
+                src="https://via.placeholder.com/300"
+                alt="Album"
+            >
+
+            <div class="song-info">
+
+                <h4 id="playerTitle">
+                    Select a song
+                </h4>
+
+                <p id="playerArtist">
+                    Nothing playing
+                </p>
+
+            </div>
+
+            <button id="likeButton" class="like-button">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+        </div>
+
+
+        <div class="player-center">
+
+            <div class="player-controls">
+
+                <button id="previousButton">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+
+                <button
+                    id="playButton"
+                    class="play-button"
+                >
+                    <i class="fa-solid fa-play"></i>
+                </button>
+
+                <button id="nextButton">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+
+            </div>
+
+            <div class="progress-area">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="30"
+                    value="0"
+                >
+
+                <span id="duration">
+                    3:60
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="volume-area">
+
+            <i class="fa-solid fa-volume-high"></i>
+
+            <input
+                type="range"
+                id="volumeBar"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+            >
+
+        </div>
+
+    </footer>
+
+
+    <!-- AUDIO -->
+    <audio id="audioPlayer"></audio>
+
+
+    <script src="mplayer.js"></script>
+
+</body>
+</html>
